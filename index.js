@@ -10,11 +10,9 @@ const slides = document.querySelectorAll('.slide');
   function updateSlider() {
     slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-    // Показати/сховати кнопки
     prevBtn.style.display = currentIndex === 0 ? 'none' : 'block';
     nextBtn.style.display = currentIndex === totalSlides - 1 ? 'none' : 'block';
 
-    // Оновити активну точку
     document.querySelectorAll('.dot').forEach((dot, index) => {
       dot.classList.toggle('active', index === currentIndex);
     });
@@ -39,7 +37,6 @@ const slides = document.querySelectorAll('.slide');
     }
   });
 
-  // Створити точки
   slides.forEach((_, index) => {
     const dot = document.createElement('div');
     dot.classList.add('dot');
